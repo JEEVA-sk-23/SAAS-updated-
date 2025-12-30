@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowState | Reclaim Your Attention</title>
+    <style>
+        /* --- 1. CORE VARIABLES & RESET --- */
+        :root {
+            --bg-deep: #050507;
+            --bg-card: #0f0f13;
+            --accent-glow: #7c3aed; /* Electric Violet */
+            --accent-mint: #10b981; /* Success Mint */
+            --text-main: #ffffff;
+            --text-muted: #9ca3af;
+            --font-main: 'Inter', -apple-system, sans-serif;
+            --glass-border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-deep);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- 2. TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to right, #fff, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- 3. UTILITY CLASSES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--text-main);
+            color: var(--bg-deep);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-main);
+            border: var(--glass-border);
+            margin-left: 1rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* --- 4. SECTIONS --- */
+        
+        /* Navbar */
+        nav {
+            padding: 2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .logo span { color: var(--accent-glow); }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 0 6rem;
+            text-align: center;
+            position: relative;
+        }
+
+        /* The background glow effect */
+        .glow-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, rgba(0,0,0,0) 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .hero p {
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        /* Dashboard Preview (Glassmorphism) */
+        .hero-image {
+            margin-top: 4rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            transform: perspective(1000px) rotateX(2deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateX(0deg);
+        }
+
+        /* Social Proof */
+        .trusted-by {
+            padding: 3rem 0;
+            text-align: center;
+            border-top: var(--glass-border);
+            border-bottom: var(--glass-border);
+            margin: 4rem 0;
+        }
+
+        .logos {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            opacity: 0.5;
+            flex-wrap: wrap;
+        }
+
+        /* Feature Grid */
+        .features {
+            padding: 4rem 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: var(--glass-border);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-glow);
+        }
+
+        .icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-glow);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 6rem 0;
+            text-align: center;
+            background: linear-gradient(180deg, var(--bg-deep) 0%, #1a0b2e 100%);
+        }
+
+        /* Footer */
+        footer {
+            padding: 2rem 0;
+            text-align: center;
+            color: #555;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .btn { width: 100%; margin: 0.5rem 0; text-align: center; }
+            .logos { gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <nav>
+            <div class="logo"><span>◆</span> FlowState</div>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <a href="#" style="color: #fff; text-decoration: none; display: none; @media(min-width: 768px){display:block;}">Login</a>
+                <a href="#" class="btn btn-primary" style="padding: 0.5rem 1.5rem; font-size: 0.9rem;">Get Access</a>
+            </div>
+        </nav>
+
+        <section class="hero">
+            <div class="glow-bg"></div>
+            <h1>Reclaim your <br>attention span.</h1>
+            <p>The first AI workspace that blocks distractions before you notice them. FlowState silences the noise so you can finish your best work by 2 PM.</p>
+            
+            <div class="cta-group">
+                <a href="#" class="btn btn-primary">Start Deep Work (Free)</a>
+                <a href="#" class="btn btn-secondary">See How It Works</a>
+            </div>
+
+            <div class="hero-image">
+                <div style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #ff5f56;"></div>
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #ffbd2e;"></div>
+                    <div style="width: 12px; height: 12px; border-radius: 50%; background: #27c93f;"></div>
+                </div>
+                <div style="display: flex; gap: 20px;">
+                    <div style="width: 25%; height: 200px; background: rgba(255,255,255,0.05); border-radius: 8px;"></div>
+                    <div style="width: 75%;">
+                        <div style="height: 30px; width: 60%; background: rgba(255,255,255,0.1); border-radius: 4px; margin-bottom: 15px;"></div>
+                        <div style="height: 120px; background: rgba(255,255,255,0.05); border-radius: 8px;"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="trusted-by">
+            <p style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 1.5rem;">Trusted by builders at</p>
+            <div class="logos">
+                <span>ACME CORP</span>
+                <span>NEBULA</span>
+                <span>ONYX SYSTEMS</span>
+                <span>VELOCITY</span>
+                <span>QUANTUM</span>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="grid">
+                <div class="card">
+                    <div class="icon">🛡️</div>
+                    <h3>The Reality Shield</h3>
+                    <p style="margin-bottom: 0;">We don't just block sites. We rewrite your feed. FlowState replaces distracting algorithms with your project goals in real-time.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">⚡</div>
+                    <h3>Biometric Sync</h3>
+                    <p style="margin-bottom: 0;">Connect your watch. When your heart rate spikes due to stress, we automatically dim the interface and simplify your task list.</p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🧠</div>
+                    <h3>The Thought Vault</h3>
+                    <p style="margin-bottom: 0;">Write without organizing. Our AI automatically files your rough notes into the correct project folders while you sleep.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">Stop trading sanity for output.</h2>
+            <p>Join 10,000+ deep workers claiming their day back.</p>
+            <br>
+            <a href="#" class="btn btn-primary">Enter FlowState</a>
+        </section>
+
+        <footer>
+            <p>&copy; 2025 FlowState Inc. Designed for the focused.</p>
+        </footer>
+    </div>
+
+</body>
+</html>
